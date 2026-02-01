@@ -114,6 +114,35 @@ export class LinkedList {
 		return null;
 	}
 
+	removeNodeByKey(key) {
+		let current = this.head;
+		let previous = null;
+
+		while (current !== null) {
+			if (current.key === key) {
+				// If we found the key...
+				if (previous === null) {
+					// If it's the head, we tell the head to skip one node
+					this.head = current.next;
+				} else {
+					// Otherwise, we tell the previous node to skip the current node, essentially removing it from the list
+					previous.next = current.next;
+				}
+				if (current === this.tail) {
+					// If we remove the tail, the new tail should become the previous node
+					this.tail = previous;
+				}
+				this.length--;
+				return true;
+			}
+
+			previous = current;
+			current = current.next;
+		}
+
+		return false;
+	}
+
 	findIndex(value) {
 		// returns the index of the node containing the given value. If the value can’t be found in the list, it should return -1.
 		// If more than one node has a value matching the given value, it should return the index of the first node with the matching value.
